@@ -1,0 +1,33 @@
+[project]
+name = "ai-video-captioning"
+version = "1.0.0"
+description = "Video captioning tool powered by TimeSformer-GPT2 with SRT/WebVTT export, Streamlit dashboard, CLI, and offline demo mode."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "streamlit>=1.43.0",
+]
+
+[project.optional-dependencies]
+ml = [
+    "av>=12.0.0",
+    "numpy>=1.26.0",
+    "torch>=2.2.0",
+    "transformers>=4.40.0",
+]
+gui = [
+    "PyQt5>=5.15.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
